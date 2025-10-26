@@ -45,7 +45,7 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
       )}
 
       {/* Image container */}
-      <div className="relative h-48 overflow-hidden rounded-t-2xl flex-none">
+      <div className="relative h-56 overflow-hidden rounded-t-2xl flex-none">
         <img
           src={category.image}
           alt={category.titleAr}
@@ -55,7 +55,7 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
             target.src = "/placeholder.svg";
           }}
         />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/5 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/0 to-transparent pointer-events-none" />
       </div>
 
       {/* Content */}
