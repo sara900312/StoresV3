@@ -9,7 +9,6 @@ interface CategoryCardProps {
 const CategoryCard = ({ category }: CategoryCardProps) => {
   const isActive = category.status === "active";
 
-
   const handleButtonClick = (e: MouseEvent) => {
     e.stopPropagation();
     if (!isActive) return;

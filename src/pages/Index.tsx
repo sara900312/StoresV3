@@ -14,7 +14,10 @@ const Index = () => {
     const clothingIndex = arr.findIndex((c) => c.id === 2);
     const academyIndex = arr.findIndex((c) => c.id === 10);
     if (clothingIndex > -1 && academyIndex > -1) {
-      [arr[clothingIndex], arr[academyIndex]] = [arr[academyIndex], arr[clothingIndex]];
+      [arr[clothingIndex], arr[academyIndex]] = [
+        arr[academyIndex],
+        arr[clothingIndex],
+      ];
     }
     return arr;
   }, []);
@@ -37,11 +40,16 @@ const Index = () => {
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 font-cairo leading-snug">
                 <span className="block">NEOMART</span>
-                <span className="block text-2xl md:text-3xl">المنصة التي تجمع بين التسوّق الذكي والدعم الأكاديمي</span>
+                <span className="block text-2xl md:text-3xl">
+                  المنصة التي تجمع بين التسوّق الذكي والدعم الأكاديمي
+                </span>
               </h2>
               <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-                اكتشف عالمًا جديدًا يجمع بين التجارة الإلكترونية والخدمات الأكاديمية.<br />
-                مع NEOMART، التكنولوجيا تلتقي بالمعرفة لتمنحك تجربة رقمية متكاملة تجمع بين الجودة، الابتكار، والاحترافية.
+                اكتشف عالمًا جديدًا يجمع بين التجارة الإلكترونية والخدمات
+                الأكاديمية.
+                <br />
+                مع NEOMART، التكنولوجيا تلتقي بالمعرفة لتمنحك تجربة رقمية
+                متكاملة تجمع بين الجودة، الابتكار، والاحترافية.
               </p>
             </div>
 
