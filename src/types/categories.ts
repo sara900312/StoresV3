@@ -111,7 +111,7 @@ export const categories: Category[] = [
     titleEn: "Academy",
     status: "active",
     image:
-      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80",
+      "https://cdn.builder.io/api/v1/image/assets%2F09a18c35d64f4ad7a372406d30ffba6d%2Fc57378d54fac4b0ea4d1d03f617fbe1a?format=webp&width=800",
     actionTextAr: "زيارة الموقع",
     actionTextEn: "Visit Website",
     link: "https://ac.neomart.space",

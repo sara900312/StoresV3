@@ -1,12 +1,25 @@
 import AnimatedLogo from "../components/AnimatedLogo";
 import CategoryCard from "../components/CategoryCard";
 import { categories } from "../types/categories";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { preloadSounds } from "@/lib/audio";
 
 const Index = () => {
   useEffect(() => {
     preloadSounds(["click"]);
+  }, []);
+
+  const orderedCategories = useMemo(() => {
+    const arr = [...categories];
+    const clothingIndex = arr.findIndex((c) => c.id === 2);
+    const academyIndex = arr.findIndex((c) => c.id === 10);
+    if (clothingIndex > -1 && academyIndex > -1) {
+      [arr[clothingIndex], arr[academyIndex]] = [
+        arr[academyIndex],
+        arr[clothingIndex],
+      ];
+    }
+    return arr;
   }, []);
 
   return (
@@ -25,18 +38,24 @@ const Index = () => {
           <div className="container mx-auto px-4">
             {/* Section Title */}
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 font-cairo">
-                اكتشف عالم التسوق الرقمي
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 font-cairo leading-snug">
+                <span className="block">NEOMART</span>
+                <span className="block text-2xl md:text-3xl">
+                  المنصة التي تجمع بين التسوّق الذكي والدعم الأكاديمي
+                </span>
               </h2>
-              <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                انضم إلى رحلة استكشاف فضاء التجارة الإلكترونية مع NEOMART - حيث
-                التكنولوجيا تلتقي بالأناقة
+              <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
+                اكتشف عالمًا جديدًا يجمع بين التجارة الإلكترونية والخدمات
+                الأكاديمية.
+                <br />
+                مع NEOMART، التكنولوجيا تلتقي بالمعرفة لتمنحك تجربة رقمية
+                متكاملة تجمع بين الجودة، الابتكار، والاحترافية.
               </p>
             </div>
 
             {/* Categories Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
-              {categories.map((category) => (
+              {orderedCategories.map((category) => (
                 <CategoryCard key={category.id} category={category} />
               ))}
             </div>
@@ -51,11 +70,11 @@ const Index = () => {
                   <div className="text-gray-600">فئات المنتجات</div>
                 </div>
                 <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                  <div className="text-3xl font-bold text-gray-800 mb-2">1</div>
+                  <div className="text-3xl font-bold text-gray-800 mb-2">2</div>
                   <div className="text-gray-600">متجر متاح حالياً</div>
                 </div>
                 <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                  <div className="text-3xl font-bold text-gray-800 mb-2">9</div>
+                  <div className="text-3xl font-bold text-gray-800 mb-2">8</div>
                   <div className="text-gray-600">متاجر قادمة قريباً</div>
                 </div>
               </div>
