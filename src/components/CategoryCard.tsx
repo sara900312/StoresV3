@@ -22,14 +22,14 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
   return (
     <div
       className={`
-        relative max-w-[340px] h-[430px] w-full mx-auto
+        relative max-w-[340px] h-[380px] w-full mx-auto
         bg-white rounded-2xl
         border border-gray-200 shadow-lg
-        transition-all duration-300 ease-in-out
-        group overflow-hidden
+        transition-all duration-200 ease-in-out transform
+        group overflow-hidden flex flex-col justify-between
         ${
           isActive
-            ? "hover:border-purple-400 hover:scale-105 hover:shadow-xl hover:shadow-purple-500/10"
+            ? "hover:border-purple-400 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-purple-500/10"
             : "opacity-80"
         }
       `}
@@ -45,7 +45,7 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
       )}
 
       {/* Image container */}
-      <div className="relative h-64 overflow-hidden rounded-t-2xl">
+      <div className="relative h-48 overflow-hidden rounded-t-2xl flex-none">
         <img
           src={category.image}
           alt={category.titleAr}
@@ -59,10 +59,10 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
       </div>
 
       {/* Content */}
-      <div className="p-6 h-[166px] flex flex-col justify-between">
+      <div className="p-5 flex-1 flex flex-col justify-between gap-3">
         {/* Title */}
-        <div className="mb-6">
-          <h3 className="font-cairo text-xl font-semibold text-right leading-relaxed text-purple-900">
+        <div>
+          <h3 className="font-cairo text-lg font-semibold text-right leading-relaxed text-purple-900">
             {category.titleAr}
           </h3>
         </div>
@@ -72,7 +72,7 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
           className={`
             w-full py-2.5 px-4 rounded-lg font-semibold text-sm
             transition-all duration-300 border-2 shadow-md
-            transform hover:scale-105 mb-6 min-h-[44px]
+            transform hover:scale-105 mt-auto min-h-[44px]
             ${
               isActive
                 ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white border-purple-400 hover:from-purple-700 hover:to-blue-700 hover:shadow-xl hover:shadow-purple-500/40"
