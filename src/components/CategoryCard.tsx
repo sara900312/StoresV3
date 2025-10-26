@@ -55,7 +55,7 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
             target.src = "/placeholder.svg";
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
       </div>
 
       {/* Content */}
