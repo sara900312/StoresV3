@@ -1,12 +1,22 @@
 import AnimatedLogo from "../components/AnimatedLogo";
 import CategoryCard from "../components/CategoryCard";
 import { categories } from "../types/categories";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { preloadSounds } from "@/lib/audio";
 
 const Index = () => {
   useEffect(() => {
     preloadSounds(["click"]);
+  }, []);
+
+  const orderedCategories = useMemo(() => {
+    const arr = [...categories];
+    const clothingIndex = arr.findIndex((c) => c.id === 2);
+    const academyIndex = arr.findIndex((c) => c.id === 10);
+    if (clothingIndex > -1 && academyIndex > -1) {
+      [arr[clothingIndex], arr[academyIndex]] = [arr[academyIndex], arr[clothingIndex]];
+    }
+    return arr;
   }, []);
 
   return (
@@ -36,7 +46,7 @@ const Index = () => {
 
             {/* Categories Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
-              {categories.map((category) => (
+              {orderedCategories.map((category) => (
                 <CategoryCard key={category.id} category={category} />
               ))}
             </div>
