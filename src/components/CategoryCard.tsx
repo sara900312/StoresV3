@@ -13,10 +13,8 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
   const handleButtonClick = (e: MouseEvent) => {
     e.stopPropagation();
     if (!isActive) return;
-    if (category.id === 1) {
-      playSound("click", { volume: 1, interrupt: true });
-    }
     if (category.link) {
+      playSound("click", { volume: 1, interrupt: true });
       window.open(category.link, "_blank", "noopener,noreferrer");
     }
   };
