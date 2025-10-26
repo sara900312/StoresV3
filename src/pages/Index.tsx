@@ -40,7 +40,7 @@ const Index = () => {
                 <span className="block text-2xl md:text-3xl">المنصة التي تجمع بين التسوّق الذكي والدعم الأكاديمي</span>
               </h2>
               <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-                اكتشف عالمًا جديدًا يجمع بين التجارة الإلكتروني�� والخدمات الأكاديمية.<br />
+                اكتشف عالمًا جديدًا يجمع بين التجارة الإلكترونية والخدمات الأكاديمية.<br />
                 مع NEOMART، التكنولوجيا تلتقي بالمعرفة لتمنحك تجربة رقمية متكاملة تجمع بين الجودة، الابتكار، والاحترافية.
               </p>
             </div>
@@ -62,11 +62,11 @@ const Index = () => {
                   <div className="text-gray-600">فئات المنتجات</div>
                 </div>
                 <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                  <div className="text-3xl font-bold text-gray-800 mb-2">1</div>
-                  <div className="text-gray-600">متج�� متاح حالياً</div>
+                  <div className="text-3xl font-bold text-gray-800 mb-2">2</div>
+                  <div className="text-gray-600">متجر متاح حالياً</div>
                 </div>
                 <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                  <div className="text-3xl font-bold text-gray-800 mb-2">9</div>
+                  <div className="text-3xl font-bold text-gray-800 mb-2">8</div>
                   <div className="text-gray-600">متاجر قادمة قريباً</div>
                 </div>
               </div>
